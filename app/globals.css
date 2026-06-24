@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  /* Design Tokens - Colors */
+  --color-primary-bg: #0A0A0F;
+  --color-secondary-bg: #111118;
+  --color-card-bg: #16161F;
+  --color-primary-accent: #6C63FF;
+  --color-secondary-accent: #00D4FF;
+  --color-highlight-cta: #FF6B35;
+  --color-text-primary: #F0F0FF;
+  --color-text-secondary: #9999BB;
+  --color-border-custom: rgba(108, 99, 255, 0.15);
+
+  /* Fonts */
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+
+  /* Custom Animations */
+  --animate-shimmer: shimmer 2.5s infinite linear;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-glow: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(108, 99, 255, 0.2), 0 0 10px rgba(108, 99, 255, 0.1); }
+  100% { box-shadow: 0 0 15px rgba(108, 99, 255, 0.4), 0 0 30px rgba(0, 212, 255, 0.2); }
+}
+
+/* Custom properties mapped for global body utility */
+:root {
+  --bg-color: #0A0A0F;
+  --text-color: #F0F0FF;
+  --card-bg-color: #16161F;
+  --border-color: rgba(108, 99, 255, 0.15);
+  --text-muted: #9999BB;
+  --secondary-bg-color: #111118;
+}
+
+:root.light {
+  --bg-color: #F8F8FC;
+  --text-color: #0D0D14;
+  --card-bg-color: #FFFFFF;
+  --border-color: rgba(108, 99, 255, 0.1);
+  --text-muted: #555577;
+  --secondary-bg-color: #EEEEF5;
+  
+  /* Light Theme overrides for Tailwind classes */
+  --color-primary-bg: #F8F8FC;
+  --color-secondary-bg: #EEEEF5;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #0D0D14;
+  --color-text-secondary: #555577;
+  --color-border-custom: rgba(108, 99, 255, 0.1);
+}
+
+/* Global resets and body styling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-inter), sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6C63FF, #00D4FF);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF6B35, #6C63FF);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(22, 22, 31, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+}
+
+.light .glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(108, 99, 255, 0.1);
+}
+
+/* Animated dot grid background utility */
+.dot-grid {
+  background-image: radial-gradient(rgba(108, 99, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.light .dot-grid {
+  background-image: radial-gradient(rgba(108, 99, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Text Gradients */
+.text-gradient-purple-cyan {
+  background: linear-gradient(135deg, #6C63FF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-orange-gold {
+  background: linear-gradient(135deg, #FF6B35, #FFD700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hide default cursor on desktop when custom cursor is active */
+@media (min-width: 1024px) {
+  .custom-cursor-enabled,
+  .custom-cursor-enabled a,
+  .custom-cursor-enabled button,
+  .custom-cursor-enabled input,
+  .custom-cursor-enabled textarea,
+  .custom-cursor-enabled select {
+    cursor: none !important;
+  }
+}
+
+/* Custom Cursor Elements */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #00D4FF;
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(108, 99, 255, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+}
+
+/* Shimmer Button Effect */
+.shimmer-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #FF6B35, #FF8855, #FF6B35);
+  background-size: 200% 100%;
+}
+
+.shimmer-button:hover {
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Custom Utilities for 3D Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
